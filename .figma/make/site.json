@@ -1,0 +1,11 @@
+{
+  "description": "A creative developer portfolio showcasing Clarisa’s web, 3D, game, and IoT projects, skills, and journey to connect with recruiters, clients, and collaborators.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  },
+  "title": "Clarisa — Creative Developer & 3D Artist"
+}
