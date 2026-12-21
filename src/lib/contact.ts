@@ -13,12 +13,16 @@ export type ContactPayload = {
  */
 const endpoint = import.meta.env.VITE_CONTACT_ENDPOINT as string | undefined
 
+export const deliveryEnabled = Boolean(endpoint)
+
 export class ContactNotConfiguredError extends Error {}
 
 export async function sendContactMessage(payload: ContactPayload) {
   if (!endpoint) {
     await new Promise((r) => setTimeout(r, 900))
-    throw new ContactNotConfiguredError("This form isn't connected to a delivery service yet, so your message wasn't sent.")
+    throw new ContactNotConfiguredError(
+      "This form isn't connected to a delivery service yet, so your message wasn't sent.",
+    )
   }
   const res = await fetch(endpoint, {
     method: 'POST',

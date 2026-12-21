@@ -2,7 +2,8 @@ import { AnimatePresence, motion } from 'motion/react'
 import { X } from 'lucide-react'
 import { useEffect, useId, useRef, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
-import { easeOut } from './Reveal'
+import { useMediaQuery } from '@/lib/hooks'
+const easeOut = [0.22, 1, 0.36, 1] as const
 
 export default function Modal({
   open,
@@ -15,6 +16,7 @@ export default function Modal({
   title: string
   children: ReactNode
 }) {
+  const reduce = useMediaQuery('(prefers-reduced-motion: reduce)')
   const titleId = useId()
   const dialogRef = useRef<HTMLDivElement>(null)
   const closeRef = useRef<HTMLButtonElement>(null)
@@ -49,7 +51,7 @@ export default function Modal({
       window.clearTimeout(t)
       window.removeEventListener('keydown', onKey)
       document.body.style.overflow = prevOverflow
-      previouslyFocused?.focus()
+      previouslyFocused?.focus({ preventScroll: true })
     }
   }, [open, onClose])
 
@@ -58,22 +60,22 @@ export default function Modal({
       {open && (
         <motion.div
           className="fixed inset-0 z-[80] flex items-end justify-center p-3 sm:items-center sm:p-6"
-          initial={{ opacity: 0 }}
+          initial={reduce ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.25 }}
+          transition={{ duration: reduce ? 0 : 0.21 }}
         >
-          <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={onClose} aria-hidden />
+          <div className="absolute inset-0 bg-black/85" onClick={onClose} aria-hidden />
           <motion.div
             ref={dialogRef}
             role="dialog"
             aria-modal="true"
             aria-labelledby={titleId}
-            className="relative max-h-[90svh] w-full max-w-3xl overflow-y-auto rounded-3xl border border-line-strong bg-bg-2 shadow-float"
-            initial={{ opacity: 0, y: 32, scale: 0.98 }}
+            className="relative max-h-[90svh] w-full max-w-[1280px] overflow-y-auto bg-bg-2"
+            initial={reduce ? false : { opacity: 0, y: 12, scale: 0.992 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 16, scale: 0.98 }}
-            transition={{ duration: 0.35, ease: easeOut }}
+            exit={{ opacity: 0, y: reduce ? 0 : 6, transition: { duration: reduce ? 0 : 0.16 } }}
+            transition={{ duration: reduce ? 0 : 0.32, ease: easeOut }}
           >
             <div className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-line bg-bg-2/90 px-6 py-4 backdrop-blur-md">
               <h2 id={titleId} className="truncate text-base font-medium text-fg">

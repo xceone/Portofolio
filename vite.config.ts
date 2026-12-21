@@ -42,7 +42,7 @@ react(),
       strictPort: true,
       // Tool files are separate from application source and must not trigger preview updates.
       watch: {
-        ignored: ['**/config/**'],
+        ignored: ['**/.figma/**'],
       },
     },
     preview: {

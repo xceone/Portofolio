@@ -1,0 +1,74 @@
+.system {
+  padding-block: calc(var(--nav) + 64px) 90px;
+}
+.system h1 {
+  margin: 54px 0 72px;
+}
+.system section {
+  display: grid;
+  grid-template-columns: 23% 77%;
+  border-top: 1px solid var(--line);
+  padding-block: 44px;
+}
+.system h2 {
+  letter-spacing: -0.02em;
+  font-size: 18px;
+}
+.specimen,
+.examples,
+.theme-demo {
+  display: flex;
+  gap: clamp(30px, 5vw, 76px);
+  align-items: center;
+  flex-wrap: wrap;
+}
+.specimen svg {
+  width: clamp(126px, 14vw, 200px);
+  color: var(--accent);
+}
+.specimen p,
+.font-study p:last-child {
+  max-width: 440px;
+  color: var(--secondary);
+  font-size: 18px;
+}
+.inks {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.inks > div > div {
+  height: 130px;
+  border-block: 1px solid var(--line);
+  margin-bottom: 14px;
+}
+.inks span {
+  display: block;
+  color: var(--secondary);
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+}
+.font-study p:not(:last-child) {
+  font-size: clamp(40px, 6vw, 90px);
+  line-height: 1.03;
+  letter-spacing: -0.07em;
+  margin-bottom: 24px;
+}
+.theme-demo {
+  gap: 10px;
+}
+.study svg {
+  width: min(100%, 630px);
+  margin: auto;
+}
+@media (max-width: 760px) {
+  .system section {
+    display: block;
+  }
+  .system h2 {
+    margin-bottom: 32px;
+  }
+  .inks {
+    grid-template-columns: 1fr 1fr;
+    gap: 26px 0;
+  }
+}

@@ -1,0 +1,120 @@
+#contact {
+  background: var(--lilac);
+  color: var(--ink);
+  color-scheme: light;
+}
+.letter {
+  display: grid;
+  grid-template-columns: 48% 44%;
+  gap: 8%;
+  padding-block: clamp(74px, 7vw, 120px);
+  align-items: center;
+}
+.letter h2 {
+  font-size: clamp(56px, 7vw, 111px);
+  line-height: 1;
+  margin-bottom: 28px;
+}
+.letter h2 em {
+  font-size: 1.15em;
+}
+.postmark {
+  transform: rotate(-14deg);
+  margin-bottom: 35px;
+  width: clamp(142px, 14vw, 220px);
+}
+.letter p {
+  font-size: clamp(17px, 1.35vw, 23px);
+  max-width: 360px;
+}
+.address,
+.elsewhere {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+.address {
+  font-size: 22px;
+}
+.letter form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+.letter form > * {
+  grid-column: 1/-1;
+}
+.letter form label:nth-child(-n + 2) {
+  grid-column: auto;
+}
+.letter label {
+  font-size: 15px;
+  font-weight: 550;
+}
+.letter input,
+.letter textarea {
+  display: block;
+  font-size: 18px;
+  font-weight: 400;
+  resize: vertical;
+  border: none;
+  border-radius: 0;
+  border-bottom: 1px solid #645678;
+  padding: 10px 0;
+  outline: none;
+  width: 100%;
+  background: none;
+}
+.letter :is(input, textarea):focus {
+  border-color: var(--ink);
+  box-shadow: 0 1px var(--ink);
+}
+.letter textarea::placeholder {
+  color: #4e406c;
+}
+.letter .action {
+  width: fit-content;
+  background: var(--ink);
+  color: var(--paper);
+}
+.letter .action:hover {
+  background: var(--paper);
+  color: var(--ink);
+}
+.letter form p {
+  font-size: 14px;
+  margin-top: -16px;
+  max-width: 450px;
+}
+.elsewhere a:hover {
+  text-decoration: underline;
+  color: inherit;
+}
+@media (max-width: 760px) {
+  .letter {
+    display: block;
+  }
+  .letter > div {
+    position: relative;
+  }
+  .postmark {
+    margin-bottom: 20px;
+    width: 120px;
+  }
+  .letter h2 {
+    font-size: clamp(52px, 12vw, 90px);
+    margin-bottom: 16px;
+  }
+  .letter form {
+    margin-top: 42px;
+    gap: 26px 18px;
+  }
+  .letter label {
+    font-size: 14px;
+  }
+}
+@media (max-width: 370px) {
+  .letter form {
+    grid-template-columns: 1fr;
+  }
+}

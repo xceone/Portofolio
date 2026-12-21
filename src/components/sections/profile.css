@@ -1,0 +1,234 @@
+.paper {
+  --sheet: var(--paper);
+  --tint: #c3affd;
+  background: var(--sheet);
+  color: var(--ink);
+  color-scheme: light;
+}
+[data-theme='light'] .paper {
+  --sheet: #e9e5db;
+}
+.bio {
+  padding-block: var(--space) clamp(70px, 7vw, 106px);
+  display: grid;
+  grid-template-columns: 41% 53%;
+  gap: 6%;
+  align-items: center;
+}
+.bio .quote {
+  font-size: clamp(48px, 5.6vw, 91px);
+  letter-spacing: -0.065em;
+  line-height: 1;
+  margin: 36px auto 40px 0;
+  max-width: 13ch;
+  text-wrap: balance;
+  font-weight: 500;
+}
+.bio em {
+  font-size: 1.12em;
+  letter-spacing: -0.03em;
+}
+.bio p:not(.quote) {
+  font-size: clamp(17px, 1.3vw, 21px);
+  max-width: 452px;
+}
+.bio p + p {
+  margin-top: 18px;
+}
+.bio img {
+  margin-inline: auto;
+  max-width: 80%;
+}
+.toolkit {
+  padding-block: 44px clamp(72px, 6vw, 106px);
+  border-top: 1px solid #b6b4ae;
+  display: grid;
+  grid-template-columns: 23% 77%;
+  align-items: baseline;
+}
+.disciplines,
+.tools,
+.use-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px clamp(18px, 2.25vw, 38px);
+}
+.disciplines {
+  color: #585655;
+  font-size: 15px;
+  margin-top: -10px;
+}
+.disciplines button,
+.tools button {
+  padding-block: 10px;
+}
+.disciplines button:is(:hover, [aria-pressed='true']) {
+  color: var(--ink);
+}
+.tools {
+  font-size: clamp(26px, 2.6vw, 44px);
+  line-height: 1.02;
+  letter-spacing: -0.05em;
+  gap: 0 0.5em;
+  margin-block: 28px 24px;
+}
+.tools button {
+  font-weight: 500;
+}
+.tools button:not(:last-child)::after {
+  content: ',';
+  color: var(--ink);
+}
+.tools button:is(:hover, [aria-pressed='true']) {
+  color: #663fab;
+}
+.use-note {
+  flex-wrap: nowrap;
+  gap: 14px;
+  min-height: 40px;
+}
+.use-note svg {
+  width: 24px;
+  height: 24px;
+}
+.use-note strong {
+  font-weight: 600;
+}
+.history {
+  display: grid;
+  grid-template-columns: 46% 47%;
+  gap: 7%;
+  align-items: start;
+  padding-block: var(--space);
+}
+.history h2 {
+  font-size: clamp(56px, 6.9vw, 106px);
+}
+.history .text-link {
+  margin-top: 32px;
+}
+.history-notes .eyebrow {
+  color: var(--subtle);
+  margin-bottom: 22px;
+}
+.education {
+  margin-bottom: 60px;
+}
+.education h3,
+.history summary {
+  font-size: clamp(22px, 2.13vw, 34px);
+  line-height: 1.15;
+  letter-spacing: -0.042em;
+}
+.education p:not(.eyebrow),
+.history details p {
+  font-size: clamp(16px, 1.22vw, 19px);
+  color: var(--secondary);
+  max-width: 490px;
+  margin-top: 18px;
+}
+.history summary {
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  align-items: center;
+  padding-block: 24px;
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+.history details:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.history summary::-webkit-details-marker {
+  display: none;
+}
+.history summary svg {
+  transition: transform 0.25s var(--ease);
+}
+.history summary:is(:hover, :focus-visible),
+.history [open] summary {
+  color: var(--accent);
+}
+.history [open] summary svg {
+  transform: rotate(45deg);
+}
+.history details > div {
+  padding-bottom: 30px;
+}
+.history details p:first-child {
+  margin-top: 0;
+}
+.history details .meta {
+  color: var(--subtle);
+  font-size: 15px;
+}
+.history details a {
+  margin-top: 15px;
+}
+@media (max-width: 900px) {
+  .bio {
+    grid-template-columns: 47% 49%;
+    gap: 4%;
+  }
+  .toolkit {
+    grid-template-columns: 18% 82%;
+  }
+}
+@media (max-width: 760px) {
+  .bio,
+  .toolkit,
+  .history {
+    display: block;
+  }
+  .bio .quote {
+    font-size: clamp(46px, 11.8vw, 76px);
+    margin-block: 24px 29px;
+  }
+  .bio svg,
+  .bio img {
+    max-width: 520px;
+    width: 100%;
+    margin: 30px auto 0;
+  }
+  .bio {
+    padding-bottom: 38px;
+  }
+  .toolkit .eyebrow {
+    margin-bottom: 22px;
+  }
+  .tools {
+    font-size: 26px;
+    margin-block: 22px 15px;
+  }
+  .tools button {
+    padding-block: 7px;
+  }
+  .disciplines {
+    font-size: 14px;
+    gap: 0 17px;
+  }
+  .use-note {
+    align-items: start;
+    min-height: 70px;
+    font-size: 15px;
+  }
+  .history h2 {
+    font-size: clamp(52px, 12.2vw, 84px);
+  }
+  .history .text-link {
+    margin-top: 18px;
+  }
+  .history-notes {
+    margin-top: 44px;
+  }
+  .history-notes .eyebrow {
+    margin-bottom: 16px;
+  }
+  .education {
+    margin-bottom: 36px;
+  }
+  .history summary {
+    padding-block: 18px;
+  }
+}

@@ -1,9 +1,9 @@
 import humidity from '@/assets/projects/humidity.webp'
 import canteen from '@/assets/projects/canteen.webp'
 import monorail from '@/assets/projects/monorail.webp'
-import dss from '@/assets/projects/dss.webp'
-import similarity from '@/assets/projects/similarity.webp'
-import portfolio from '@/assets/projects/portfolio.webp'
+import dss from '@/assets/projects/weights.svg'
+import similarity from '@/assets/projects/comparison.svg'
+import portfolio from '@/assets/projects/site.webp'
 
 export type ProjectCategory = 'web' | '3d' | 'game' | 'iot' | 'ai'
 
@@ -60,7 +60,7 @@ export const statusLabel: Record<ProjectStatus, string> = {
 export const PLACEHOLDER_NOTE = 'Replace with your own notes.'
 const TODO = PLACEHOLDER_NOTE
 
-export const projects: Project[] = [
+const records: Project[] = [
   {
     slug: 'smart-humidity-dashboard',
     title: 'Smart Humidity Dashboard',
@@ -74,16 +74,27 @@ export const projects: Project[] = [
     githubUrl: null,
     caseStudy: {
       overview:
-        'A small end-to-end IoT system: an ESP32 microcontroller reads environmental humidity from a sensor and streams the values to a Node-RED flow, where they are visualized on a dashboard.',
+        'A humidity sensor, an ESP32 board and a browser window. The dashboard shows the current reading alongside changes over time.',
       problem:
-        'Raw sensor readings on a microcontroller are hard to interpret — there is no history, no visual trend, and no easy way to check conditions from another device.',
+        'A single reading tells me how humid the room is. It leaves out how quickly the air is changing and whether the change is unusual.',
       solution:
-        'Pair the ESP32 with Node-RED: the board publishes readings over the network and a Node-RED dashboard turns them into gauges and time-series charts that can be opened in a browser.',
-      role: ['Hardware wiring & sensor setup', 'Microcontroller firmware', 'Node-RED flow & dashboard', `Role details — ${TODO}`],
+        'The ESP32 sends readings to Node-RED over the network. Pairing a gauge with a time series makes both questions easy to check from a browser.',
+      role: [
+        'Hardware wiring & sensor setup',
+        'Microcontroller firmware',
+        'Node-RED flow & dashboard',
+        `Role details — ${TODO}`,
+      ],
       process: [
-        { title: 'Prototype the circuit', body: 'Connect the humidity sensor to the ESP32 and verify readings over serial.' },
+        {
+          title: 'Prototype the circuit',
+          body: 'Connect the humidity sensor to the ESP32 and verify readings over serial.',
+        },
         { title: 'Transmit the data', body: 'Send readings from the board to Node-RED over the network.' },
-        { title: 'Design the dashboard', body: 'Build the Node-RED dashboard views that display current values and trends.' },
+        {
+          title: 'Design the dashboard',
+          body: 'Build the Node-RED dashboard views that display current values and trends.',
+        },
       ],
       challenges: [TODO],
       lessons: [TODO],
@@ -93,7 +104,8 @@ export const projects: Project[] = [
   {
     slug: 'school-canteen-tycoon',
     title: 'School Canteen Tycoon',
-    summary: 'A Roblox simulation game featuring a school environment, interactive gameplay, and multiplayer management systems.',
+    summary:
+      'A Roblox simulation game featuring a school environment, interactive gameplay, and multiplayer management systems.',
     categories: ['game'],
     status: 'tbc',
     tags: ['Roblox Studio', 'Lua', 'Game Design', 'Multiplayer'],
@@ -105,14 +117,17 @@ export const projects: Project[] = [
       overview:
         'A tycoon-style simulation set inside a school canteen, built in Roblox Studio. Players interact with the environment and manage the canteen together in a multiplayer setting.',
       problem:
-        'Tycoon games live or die by their loop — the game needs to feel rewarding to manage while staying readable and fun for players joining the same server.',
+        'A new player can walk into a canteen that other players are already running. How can the room help them work out where to go and what to do?',
       solution:
-        'A recognizable school environment combined with interactive gameplay and multiplayer management systems, scripted in Lua inside Roblox Studio.',
+        'I used the layout of a familiar school canteen as the starting point for the level. Lua scripts connect the interactions in the room to a management system that multiple players can use together.',
       role: ['Game & level design', 'Lua scripting', 'Environment building', `Role details — ${TODO}`],
       process: [
         { title: 'World blockout', body: 'Lay out the school and canteen spaces to establish scale and flow.' },
         { title: 'Core gameplay', body: 'Script the interactive systems that make up the management loop.' },
-        { title: 'Multiplayer systems', body: 'Handle shared state so multiple players can manage the canteen together.' },
+        {
+          title: 'Multiplayer systems',
+          body: 'Handle shared state so multiple players can manage the canteen together.',
+        },
       ],
       challenges: [TODO],
       lessons: [TODO],
@@ -132,16 +147,22 @@ export const projects: Project[] = [
     githubUrl: null,
     caseStudy: {
       overview:
-        'A futuristic monorail designed as a modular transportation asset for game environments, modeled in Blender with a cyberpunk visual language.',
+        'A modular train for game environments, modeled in Blender. Bright strips of light trace the edges of the carriages against a dark city.',
       problem:
         'Environment artists need vehicles and props that can be reused and recombined across scenes without rebuilding them from scratch.',
       solution:
-        'A modular approach: separate, combinable parts so the monorail can be assembled in different configurations for different game scenes.',
+        'I split the train into sections that fit together. An artist can change the length of the train and reuse its parts across different scenes.',
       role: ['Concept & visual direction', 'Hard-surface modeling', 'Materials & lighting', `Role details — ${TODO}`],
       process: [
-        { title: 'Reference & concept', body: 'Collect cyberpunk and transit references to define the shape language.' },
+        {
+          title: 'Reference & concept',
+          body: 'Study the profiles of transit vehicles and the way illuminated edges stand out in a city at night.',
+        },
         { title: 'Modular modeling', body: 'Model the train in reusable sections designed to snap together.' },
-        { title: 'Shading & presentation', body: 'Apply materials and emissive details, then render presentation shots.' },
+        {
+          title: 'Shading & presentation',
+          body: 'Apply materials and emissive details, then render presentation shots.',
+        },
       ],
       challenges: [TODO],
       lessons: [TODO],
@@ -156,7 +177,7 @@ export const projects: Project[] = [
     status: 'tbc',
     tags: ['Fuzzy SAW', 'Decision Making', 'Algorithms'],
     image: dss,
-    imageAlt: 'Abstract glass panels showing ranked criteria bars and a weighted matrix',
+    imageAlt: 'Illustration of four columns of stacked blocks arranged by rank',
     liveUrl: null,
     githubUrl: null,
     caseStudy: {
@@ -185,14 +206,16 @@ export const projects: Project[] = [
     status: 'tbc',
     tags: ['Python', 'NLP', 'Text Analysis'],
     image: similarity,
-    imageAlt: 'Two stacks of translucent documents connected by glowing threads',
+    imageAlt: 'Ink illustration linking corresponding passages in two documents',
     liveUrl: null,
     githubUrl: null,
     caseStudy: {
-      overview: 'A Python project that measures how similar documents are to each other using natural language processing techniques.',
-      problem: 'Comparing documents by reading them is slow and inconsistent; a repeatable, quantitative measure of similarity is more useful.',
+      overview:
+        'A Python project that measures how similar documents are to each other using natural language processing techniques.',
+      problem:
+        'A reader can spot overlap in two short texts. Comparing many pairs by hand makes it hard to apply the same standard each time.',
       solution:
-        'Pre-process the text, represent each document numerically, and compute a similarity score between document pairs with Python.',
+        'The Python pipeline cleans each text and converts it into a numerical representation. Each pair then receives a similarity score.',
       role: ['Data preparation', 'NLP pipeline', `Method details — ${TODO}`],
       process: [
         { title: 'Pre-processing', body: 'Clean and normalize the raw text before analysis.' },
@@ -207,30 +230,43 @@ export const projects: Project[] = [
   {
     slug: 'personal-portfolio',
     title: 'Personal Portfolio',
-    summary: 'A modern responsive website showcasing creative and technical projects.',
+    summary: 'The design and development of this portfolio, including its interactive glass and metal sculpture.',
     categories: ['web'],
     status: 'in-progress',
     tags: ['React', 'TypeScript', 'Tailwind CSS', 'Three.js'],
     image: portfolio,
-    imageAlt: 'Laptop and phone showing a dark portfolio website with a violet crystal',
+    imageAlt: 'The portfolio home page with its interactive trefoil sculpture',
     liveUrl: null,
     githubUrl: null,
     caseStudy: {
       overview:
-        'The site you are looking at: a personal portfolio that brings web, 3D, game and IoT work together under one consistent identity.',
+        'This portfolio brings my work in web development, 3D modeling, games and electronics into one collection.',
       problem:
-        'Work spread across different disciplines is hard to present coherently — a generic template makes 3D renders, games and code projects feel disconnected.',
+        'A train render needs space for the silhouette. A decision algorithm needs a clear explanation. The challenge was giving each project the right introduction.',
       solution:
-        'A custom dark design system, an interactive Three.js hero, a bento-style about section, and case study pages that give each project room to breathe.',
+        'The gallery opens with the monorail at cinematic scale. Switching to the index makes all six projects easy to compare. The sculpture and the desk illustration share a trefoil motif.',
       role: ['Design', 'Front-end development', '3D scene'],
       process: [
-        { title: 'Identity & system', body: 'Define tokens for color, type, spacing and motion before building pages.' },
-        { title: 'Components', body: 'Build reusable cards, buttons, inputs and modals on top of the tokens.' },
-        { title: 'Interaction & 3D', body: 'Add a lightweight React Three Fiber hero with a static mobile fallback.' },
+        {
+          title: 'Identity & system',
+          body: 'Define tokens for color, type, spacing and motion before building pages.',
+        },
+        {
+          title: 'Components',
+          body: 'Pair a gallery and a compact project index with case studies, keyboard controls and an image viewer.',
+        },
+        {
+          title: 'Interaction & 3D',
+          body: 'Model a continuous trefoil in Three.js and render a matching WebP image for mobile.',
+        },
       ],
       challenges: [TODO],
       lessons: [TODO],
-      result: 'Live link and launch notes go here once the site is published.',
+      result:
+        'The hero responds to pointer movement and keyboard input. A still render keeps the same silhouette on smaller screens.',
     },
   },
 ]
+
+// Curatorial order is shared by the collection, project numbering and next links.
+export const projects = [records[2], records[1], records[0], records[3], records[4], records[5]]

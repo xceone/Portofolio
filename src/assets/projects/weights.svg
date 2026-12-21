@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="900" viewBox="0 0 1500 900">
+<defs>
+  <pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1" fill="#211f1e"/>
+  </pattern>
+  <pattern id="lines" width="7" height="7" patternUnits="userSpaceOnUse">
+    <rect width="7" height="7" stroke="none" fill="#f8f5eb"/>
+    <path d="M0 0V7" stroke="#211f1e" stroke-width="2"/>
+  </pattern>
+  <g id="unit" stroke="#211f1e" stroke-width="3" stroke-linejoin="round">
+    <path d="M0 0L112 -48 224 0 112 48Z" fill="#faf6eb"/>
+    <path d="M0 0V42L112 90V48Z" fill="#f8f5eb"/>
+    <path d="M112 48V90L224 42V0Z" fill="url(#lines)"/>
+    <path d="M112 48V90L224 42V0Z" fill="#211f1e" opacity=".15"/>
+  </g>
+  <g id="top" stroke="#211f1e" stroke-width="3" stroke-linejoin="round">
+    <path d="M0 0V42L112 90V48Z" fill="#ff7c57"/>
+    <path d="M112 48V90L224 42V0Z" fill="#211f1e"/>
+    <path d="M0 0L112 -48 224 0 112 48Z" fill="#ffb691"/>
+    <path d="M96 -3l24 10 24 -10" stroke-width="5" fill="none"/>
+  </g>
+  <g id="shadow"><path d="M0 42L112 90 305 12 193 -36Z" fill="url(#dots)"/></g>
+</defs>
+<path fill="#e7decb" d="M0 0h1500v900H0Z"/>
+<g fill="none" stroke="#262423" stroke-width="1.65">
+ <path d="M240 656H1270M240 680H1270" opacity=".4"/>
+ <path stroke-dasharray="4 8" d="M344 196H1212 M344 278H1212M344 360H1212M344 442H1212M344 524H1212M344 606H1212"/>
+</g>
+<g transform="translate(234 585)"><use href="#shadow"/><use href="#unit" y="0"/><use href="#unit" y="-41"/><use href="#unit" y="-82"/><use href="#unit" y="-123"/><use href="#unit" y="-164"/><use href="#unit" y="-205"/><use href="#unit" y="-246"/><use href="#unit" y="-287"/><use href="#top" y="-328"/></g><g transform="translate(504 585)"><use href="#shadow"/><use href="#unit" y="0"/><use href="#unit" y="-41"/><use href="#unit" y="-82"/><use href="#unit" y="-123"/><use href="#unit" y="-164"/><use href="#unit" y="-205"/><use href="#top" y="-246"/></g><g transform="translate(774 585)"><use href="#shadow"/><use href="#unit" y="0"/><use href="#unit" y="-41"/><use href="#unit" y="-82"/><use href="#unit" y="-123"/><use href="#top" y="-164"/></g><g transform="translate(1044 585)"><use href="#shadow"/><use href="#unit" y="0"/><use href="#unit" y="-41"/><use href="#top" y="-82"/></g>
+</svg>

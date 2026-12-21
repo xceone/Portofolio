@@ -37,7 +37,8 @@ export const journey: JourneyItem[] = [
     type: 'internship',
     title: 'Internship role — replace',
     org: 'Company name — replace',
-    description: 'Reserved for internship experience. Add the team, the role, and what you worked on — or remove this entry for now.',
+    description:
+      'Reserved for internship experience. Add the team, the role, and what you worked on — or remove this entry for now.',
     tech: ['Add technologies'],
     placeholder: true,
   },
@@ -46,7 +47,8 @@ export const journey: JourneyItem[] = [
     type: 'organization',
     title: 'Member — student community',
     org: 'Organization name — replace',
-    description: 'Placeholder for an organization or community role. Describe your involvement, events, or responsibilities.',
+    description:
+      'Placeholder for an organization or community role. Describe your involvement, events, or responsibilities.',
     tech: ['Collaboration'],
     placeholder: true,
   },
@@ -55,7 +57,8 @@ export const journey: JourneyItem[] = [
     type: 'project',
     title: 'School Canteen Tycoon',
     org: 'Personal project · Roblox Studio',
-    description: 'A school-themed simulation game with interactive gameplay and multiplayer management systems.',
+    description:
+      'I started with the canteen layout, then scripted the management loop in Lua. The multiplayer part meant deciding which actions change the room for everyone.',
     tech: ['Roblox Studio', 'Lua'],
   },
   {
@@ -63,7 +66,8 @@ export const journey: JourneyItem[] = [
     type: 'milestone',
     title: 'Modular hard-surface modeling',
     org: 'Learning milestone · Blender',
-    description: 'Designing the Cyberpunk Monorail as a modular, reusable transportation asset for game environments.',
+    description:
+      'For Cyberpunk Monorail, I broke the train into reusable sections. The interesting question was where to put each seam so the pieces would still read as one vehicle.',
     tech: ['Blender'],
   },
   {
@@ -71,7 +75,8 @@ export const journey: JourneyItem[] = [
     type: 'project',
     title: 'Smart Humidity Dashboard',
     org: 'Personal project · IoT',
-    description: 'An ESP32 paired with a Node-RED dashboard to visualize environmental humidity data.',
+    description:
+      'I connected a humidity sensor to an ESP32. The gauge tells me what’s happening now. A line chart in Node-RED tells me whether the room has been getting more humid.',
     tech: ['ESP32', 'Node-RED'],
   },
   {
@@ -96,8 +101,40 @@ export type Certificate = {
 }
 
 export const certificates: Certificate[] = [
-  { id: 'c1', title: 'Certificate title — replace', issuer: 'Issuer', date: '20XX', credentialUrl: null, image: null, hue: 'violet' },
-  { id: 'c2', title: 'Certificate title — replace', issuer: 'Issuer', date: '20XX', credentialUrl: null, image: null, hue: 'cyan' },
-  { id: 'c3', title: 'Certificate title — replace', issuer: 'Issuer', date: '20XX', credentialUrl: null, image: null, hue: 'mono' },
-  { id: 'c4', title: 'Certificate title — replace', issuer: 'Issuer', date: '20XX', credentialUrl: null, image: null, hue: 'warm' },
+  {
+    id: 'c1',
+    title: 'Certificate title — replace',
+    issuer: 'Issuer',
+    date: '20XX',
+    credentialUrl: null,
+    image: null,
+    hue: 'violet',
+  },
+  {
+    id: 'c2',
+    title: 'Certificate title — replace',
+    issuer: 'Issuer',
+    date: '20XX',
+    credentialUrl: null,
+    image: null,
+    hue: 'cyan',
+  },
+  {
+    id: 'c3',
+    title: 'Certificate title — replace',
+    issuer: 'Issuer',
+    date: '20XX',
+    credentialUrl: null,
+    image: null,
+    hue: 'mono',
+  },
+  {
+    id: 'c4',
+    title: 'Certificate title — replace',
+    issuer: 'Issuer',
+    date: '20XX',
+    credentialUrl: null,
+    image: null,
+    hue: 'warm',
+  },
 ]

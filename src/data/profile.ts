@@ -40,8 +40,8 @@ export const profile = {
 
 export const navLinks = [
   { id: 'home', label: 'Home' },
+  { id: 'projects', label: 'Work' },
   { id: 'about', label: 'About' },
-  { id: 'projects', label: 'Projects' },
   { id: 'experience', label: 'Experience' },
   { id: 'contact', label: 'Contact' },
 ]
